@@ -2,6 +2,7 @@
 <html>
 
 <head>
+    <meta charset="UTF-8">
     <title>Eman Gold Collection</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="style.css">
@@ -52,8 +53,13 @@
         <p>📍 Your location here</p>
         <p>📞 Your phone number here</p>
         <a href="https://www.facebook.com/mykk.cruz/" class="btn">Message us on Facebook</a>
-        <p class="copyright">© 2026 Eman Gold Collection. All rights reserved.</p>
+        <p class="copyright">© <span id="year"></span> Eman Gold Collection. All rights reserved.</p>
     </footer>
+
+    <script>
+        let currentYear = new Date().getFullYear();
+        document.getElementById("year").textContent = currentYear;
+    </script>
 </body>
 
 </html>
