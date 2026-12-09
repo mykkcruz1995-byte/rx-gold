@@ -61,6 +61,12 @@
     <script>
         let currentYear = new Date().getFullYear();
         document.getElementById("year").textContent = currentYear;
+            let ringBtn = document.getElementById("ring-btn");
+    let ringDetails = document.getElementById("ring-details");
+
+    ringBtn.addEventListener("click", function () {
+        ringDetails.classList.toggle("hidden");
+    });
     </script>
 </body>
 
