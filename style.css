@@ -39,11 +39,11 @@ nav a:hover {
     color: #D4AF37;
 }
 
-.btn {
+.btn-small {
     display: inline-block;
-    margin-top: 20px;
+    margin-top: 10px;
     color: #44cce4;
-    padding: 20px 50px;
+    padding: 10px 20px;
     border: 2px solid #44cce4;
     border-radius: 50px;
     text-decoration: none;
@@ -72,6 +72,7 @@ img:hover {
 }
 
 .product-card {
+    width: 250px;
     border: 1px solid #D4AF37;
     border-radius: 12px;
     padding: 20px;
