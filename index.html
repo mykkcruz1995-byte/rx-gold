@@ -72,6 +72,11 @@
             button.addEventListener("click", function () {
                 let details = button.nextElementSibling;
                 details.classList.toggle("hidden");
+                if (details.classList.contains("hidden")) {
+                    button.textContent = "Show details"
+                } else {
+                    button.textContent = "Hide details";
+                }
             });
         });
     </script>
