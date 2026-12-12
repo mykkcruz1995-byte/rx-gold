@@ -1,5 +1,5 @@
 # Eman Gold Collection
-
+![Screenshot of the website](screenshot.png)
 A website for my gold jewelry business, featuring real gold and diamond pieces from Hong Kong and Dubai.
 
 ## Live website
