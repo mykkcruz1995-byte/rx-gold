@@ -39,21 +39,28 @@ nav a:hover {
     color: #D4AF37;
 }
 
-.btn-small {
+.btn {
     display: inline-block;
-    margin-top: 10px;
+    margin-top: 20px;
     color: #44cce4;
-    padding: 10px 20px;
+    padding: 20px 50px;
     border: 2px solid #44cce4;
     border-radius: 50px;
     text-decoration: none;
     transition: 0.3s;
+    background-color: transparent;
+    font-family: inherit;
 }
 
 .btn:hover {
     background-color: #D4AF37;
     color: black;
     border-color: #D4AF37;
+}
+
+.btn-small {
+    padding: 10px 20px;
+    margin-top: 10px;
 }
 
 img {

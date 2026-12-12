@@ -33,7 +33,7 @@
                 <h3>Gold Diamond Ring</h3>
                 <p class="price">₱15,000</p>
                 <button class="btn btn-small details-btn">Show details</button>
-                <p id="ring-details" class="hidden">18K Hong Kong gold with 1-carat diamond. Comes with a certificate.</p>
+                <p class="hidden">Best ring with 1-carat diamond. Comes with a certificate.</p>
             </div>
 
             <div class="product-card">
@@ -41,8 +41,7 @@
                 <h3>Gold Diamond Earring</h3>
                 <p class="price">₱16,000</p>
                 <button class="btn btn-small details-btn">Show details</button>
-                <p id="earring" class="hidden">18K Hong Kong gold with 1-carat diamond. Comes with a certificate.</p>
-
+                <p class="hidden">Best earring with 1-carat diamond. Comes with a certificate.</p>
             </div>
 
             <div class="product-card">
@@ -50,8 +49,7 @@
                 <h3>Gold Diamond Necklace</h3>
                 <p class="price">₱17,000</p>
                 <button class="btn btn-small details-btn">Show details</button>
-                <p id="necklace" class="hidden">18K Hong Kong gold with 1-carat diamond. Comes with a certificate.</p>
-
+                <p class="hidden">Best necklace with 1-carat diamond. Comes with a certificate.</p>
             </div>
         </div>
     </section>
@@ -67,11 +65,14 @@
     <script>
         let currentYear = new Date().getFullYear();
         document.getElementById("year").textContent = currentYear;
-        let ringBtn = document.getElementById("ring-btn");
-        let ringDetails = document.getElementById("ring-details");
 
-        ringBtn.addEventListener("click", function () {
-            ringDetails.classList.toggle("hidden");
+        let buttons = document.querySelectorAll(".details-btn");
+
+        buttons.forEach(function (button) {
+            button.addEventListener("click", function () {
+                let details = button.nextElementSibling;
+                details.classList.toggle("hidden");
+            });
         });
     </script>
 </body>
