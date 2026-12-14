@@ -26,6 +26,7 @@
 
     <section id="products">
         <h2>Our Products</h2>
+        <input type="text" id="search" placeholder="Search jewelry...">
         <div class="product-grid" id="product-grid"></div>
     </section>
 
@@ -38,7 +39,6 @@
     </footer>
 
     <script>
-
         // ===== Footer year =====
         let currentYear = new Date().getFullYear();
         document.getElementById("year").textContent = currentYear;
@@ -63,7 +63,7 @@
                 image: "necklace.jpg",
                 details: "Best necklace with 1-carat diamond. Comes with a certificate."
             },
-         {
+            {
                 name: "Gold Bracelet",
                 price: 20000,
                 image: "bracelet.png",
@@ -71,35 +71,64 @@
             }
         ];
 
-        // ===== Build product cards =====
-        let grid = document.getElementById("product-grid");
+// ===== Show products (a reusable recipe) =====
+let grid = document.getElementById("product-grid");
 
-        products.forEach(function (product) {
-            grid.innerHTML += `
+function showProducts(list) {
+    // 1. Empty the grid first
+    grid.innerHTML = "";
+    
+    // If nothing matches, show a message and stop here
+if (list.length === 0) {
+    grid.innerHTML = "<p>No jewelry found 😢</p>";
+    return;
+}
+
+    // 2. Build a card for each product in the list
+    list.forEach(function (product) {
+        grid.innerHTML += `
             <div class="product-card">
-            <img src="${product.image}" alt="${product.name}">
-            <h3>${product.name}</h3>
-            <p class="price">₱${product.price.toLocaleString()}</p>
-            <button class="btn btn-small details-btn">Show details</button>
-            <p class="hidden">${product.details}</p>
-        </div>
-    `;
+                <img src="${product.image}" alt="${product.name}">
+                <h3>${product.name}</h3>
+                <p class="price">₱${product.price.toLocaleString()}</p>
+                <button class="btn btn-small details-btn">Show details</button>
+                <p class="hidden">${product.details}</p>
+            </div>
+        `;
+    });
+
+    // 3. Make the new buttons work
+    let buttons = document.querySelectorAll(".details-btn");
+
+    buttons.forEach(function (button) {
+        button.addEventListener("click", function () {
+            let details = button.nextElementSibling;
+            details.classList.toggle("hidden");
+            if (details.classList.contains("hidden")) {
+                button.textContent = "Show details";
+            } else {
+                button.textContent = "Hide details";
+            }
         });
+    });
+}
 
-        // ===== Show/hide details buttons =====
-        let buttons = document.querySelectorAll(".details-btn");
+// ===== Show ALL products when the page loads =====
+showProducts(products);
 
-        buttons.forEach(function (button) {
-            button.addEventListener("click", function () {
-                let details = button.nextElementSibling;
-                details.classList.toggle("hidden");
-                if (details.classList.contains("hidden")) {
-                    button.textContent = "Show details"
-                } else {
-                    button.textContent = "Hide details";
-                }
+
+        // ===== Search box =====
+        let searchBox = document.getElementById("search");
+
+        searchBox.addEventListener("input", function () {
+            let searchText = searchBox.value.toLowerCase();
+
+            let matches = products.filter(function (product) {
+                return product.name.toLowerCase().includes(searchText);
             });
+            showProducts(matches);
         });
+
 
     </script>
 </body>
