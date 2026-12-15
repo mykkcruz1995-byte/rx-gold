@@ -34,7 +34,7 @@
         </select>
 
         <div class="categories">
-            <button class="category-btn" data-category="all">All</button>
+            <button class="category-btn active" data-category="all">All</button>
             <button class="category-btn" data-category="ring">Rings</button>
             <button class="category-btn" data-category="earring">Earrings</button>
             <button class="category-btn" data-category="necklace">Necklaces</button>
@@ -140,15 +140,15 @@
         let sortMenu = document.getElementById("sort");
 
         function updateProducts() {
-            // 1. Search
+            // 1. Search and filter by category
             let searchText = searchBox.value.toLowerCase();
 
-          let matches = products.filter(function (product) {
-    let matchesSearch = product.name.toLowerCase().includes(searchText);
-    let matchesCategory = currentCategory === "all" || product.category === currentCategory;
+            let matches = products.filter(function (product) {
+                let matchesSearch = product.name.toLowerCase().includes(searchText);
+                let matchesCategory = currentCategory === "all" || product.category === currentCategory;
 
-    return matchesSearch && matchesCategory;
-});
+                return matchesSearch && matchesCategory;
+            });
 
             // 2. Sort
             let sortChoice = sortMenu.value;
@@ -176,6 +176,14 @@
 
         categoryButtons.forEach(function (button) {
             button.addEventListener("click", function () {
+                // Remove the highlight from ALL buttons
+                categoryButtons.forEach(function (btn) {
+                    btn.classList.remove("active");
+                });
+
+                // Highlight the clicked one
+                button.classList.add("active");
+
                 currentCategory = button.dataset.category;
                 updateProducts();
             });
