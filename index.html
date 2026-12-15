@@ -27,6 +27,11 @@
     <section id="products">
         <h2>Our Products</h2>
         <input type="text" id="search" placeholder="Search jewelry...">
+        <select id="sort">
+            <option value="default">Sort by</option>
+            <option value="low">Lowest price</option>
+            <option value="high">Highest price</option>
+        </select>
         <div class="product-grid" id="product-grid"></div>
     </section>
 
@@ -71,22 +76,22 @@
             }
         ];
 
-// ===== Show products (a reusable recipe) =====
-let grid = document.getElementById("product-grid");
+        // ===== Show products (a reusable recipe) =====
+        let grid = document.getElementById("product-grid");
 
-function showProducts(list) {
-    // 1. Empty the grid first
-    grid.innerHTML = "";
-    
-    // If nothing matches, show a message and stop here
-if (list.length === 0) {
-    grid.innerHTML = "<p>No jewelry found 😢</p>";
-    return;
-}
+        function showProducts(list) {
+            // 1. Empty the grid first
+            grid.innerHTML = "";
 
-    // 2. Build a card for each product in the list
-    list.forEach(function (product) {
-        grid.innerHTML += `
+            // If nothing matches, show a message and stop here
+            if (list.length === 0) {
+                grid.innerHTML = "<p>No jewelry found 😢</p>";
+                return;
+            }
+
+            // 2. Build a card for each product in the list
+            list.forEach(function (product) {
+                grid.innerHTML += `
             <div class="product-card">
                 <img src="${product.image}" alt="${product.name}">
                 <h3>${product.name}</h3>
@@ -95,40 +100,58 @@ if (list.length === 0) {
                 <p class="hidden">${product.details}</p>
             </div>
         `;
-    });
+            });
 
-    // 3. Make the new buttons work
-    let buttons = document.querySelectorAll(".details-btn");
+            // 3. Make the new buttons work
+            let buttons = document.querySelectorAll(".details-btn");
 
-    buttons.forEach(function (button) {
-        button.addEventListener("click", function () {
-            let details = button.nextElementSibling;
-            details.classList.toggle("hidden");
-            if (details.classList.contains("hidden")) {
-                button.textContent = "Show details";
-            } else {
-                button.textContent = "Hide details";
-            }
-        });
-    });
-}
+            buttons.forEach(function (button) {
+                button.addEventListener("click", function () {
+                    let details = button.nextElementSibling;
+                    details.classList.toggle("hidden");
+                    if (details.classList.contains("hidden")) {
+                        button.textContent = "Show details";
+                    } else {
+                        button.textContent = "Hide details";
+                    }
+                });
+            });
+        }
 
-// ===== Show ALL products when the page loads =====
-showProducts(products);
+        // ===== Show ALL products when the page loads =====
+        showProducts(products);
 
-
-        // ===== Search box =====
+        // ===== Search + sort =====
         let searchBox = document.getElementById("search");
+        let sortMenu = document.getElementById("sort");
 
-        searchBox.addEventListener("input", function () {
+        function updateProducts() {
+            // 1. Search
             let searchText = searchBox.value.toLowerCase();
 
             let matches = products.filter(function (product) {
                 return product.name.toLowerCase().includes(searchText);
             });
-            showProducts(matches);
-        });
 
+            // 2. Sort
+            let sortChoice = sortMenu.value;
+
+            if (sortChoice === "low") {
+                matches.sort(function (a, b) {
+                    return a.price - b.price;
+                });
+            } else if (sortChoice === "high") {
+                matches.sort(function (a, b) {
+                    return b.price - a.price;
+                });
+            }
+
+            // 3. Show the results
+            showProducts(matches);
+        }
+        // Run product update when the user types or changes the sort menu
+        searchBox.addEventListener("input", updateProducts);
+        sortMenu.addEventListener("change", updateProducts);
 
     </script>
 </body>

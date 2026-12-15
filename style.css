@@ -103,7 +103,8 @@ img:hover {
     font-size: 20px;
 }
 
-#search {
+#search,
+#sort {
     margin-bottom: 30px;
     padding: 12px 20px;
     width: 280px;
