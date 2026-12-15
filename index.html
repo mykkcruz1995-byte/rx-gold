@@ -32,6 +32,16 @@
             <option value="low">Lowest price</option>
             <option value="high">Highest price</option>
         </select>
+
+        <div class="categories">
+            <button class="category-btn" data-category="all">All</button>
+            <button class="category-btn" data-category="ring">Rings</button>
+            <button class="category-btn" data-category="earring">Earrings</button>
+            <button class="category-btn" data-category="necklace">Necklaces</button>
+            <button class="category-btn" data-category="bracelet">Bracelets</button>
+        </div>
+
+
         <div class="product-grid" id="product-grid"></div>
     </section>
 
@@ -54,25 +64,29 @@
                 name: "Gold Diamond Ring",
                 price: 15000,
                 image: "Ring.png",
-                details: "Best ring with 1-carat diamond. Comes with a certificate."
+                details: "Best ring with 1-carat diamond. Comes with a certificate.",
+                category: "ring"
             },
             {
                 name: "Gold Diamond Earring",
                 price: 16000,
                 image: "earring.jpg",
-                details: "Best earring with 1-carat diamond. Comes with a certificate."
+                details: "Best earring with 1-carat diamond. Comes with a certificate.",
+                category: "earring"
             },
             {
                 name: "Gold Diamond Necklace",
                 price: 17000,
                 image: "necklace.jpg",
-                details: "Best necklace with 1-carat diamond. Comes with a certificate."
+                details: "Best necklace with 1-carat diamond. Comes with a certificate.",
+                category: "necklace"
             },
             {
                 name: "Gold Bracelet",
                 price: 20000,
                 image: "bracelet.png",
-                details: "Best bracelet with 1-carat diamond. Comes with a certificate."
+                details: "Best bracelet with 1-carat diamond. Comes with a certificate.",
+                category: "bracelet"
             }
         ];
 
@@ -129,9 +143,12 @@
             // 1. Search
             let searchText = searchBox.value.toLowerCase();
 
-            let matches = products.filter(function (product) {
-                return product.name.toLowerCase().includes(searchText);
-            });
+          let matches = products.filter(function (product) {
+    let matchesSearch = product.name.toLowerCase().includes(searchText);
+    let matchesCategory = currentCategory === "all" || product.category === currentCategory;
+
+    return matchesSearch && matchesCategory;
+});
 
             // 2. Sort
             let sortChoice = sortMenu.value;
@@ -152,6 +169,17 @@
         // Run product update when the user types or changes the sort menu
         searchBox.addEventListener("input", updateProducts);
         sortMenu.addEventListener("change", updateProducts);
+
+        // ===== Category buttons =====
+        let currentCategory = "all";
+        let categoryButtons = document.querySelectorAll(".category-btn");
+
+        categoryButtons.forEach(function (button) {
+            button.addEventListener("click", function () {
+                currentCategory = button.dataset.category;
+                updateProducts();
+            });
+        });
 
     </script>
 </body>
