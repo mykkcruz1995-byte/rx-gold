@@ -1,0 +1,30 @@
+[
+    {
+        "name": "Gold Diamond Ring",
+        "price": 15000,
+        "image": "Ring.png",
+        "details": "Best ring with 1-carat diamond. Comes with a certificate.",
+        "category": "ring"
+    },
+    {
+        "name": "Gold Diamond Earring",
+        "price": 16000,
+        "image": "earring.jpg",
+        "details": "Best earring with 1-carat diamond. Comes with a certificate.",
+        "category": "earring"
+    },
+    {
+        "name": "Gold Diamond Necklace",
+        "price": 17000,
+        "image": "necklace.jpg",
+        "details": "Best necklace with 1-carat diamond. Comes with a certificate.",
+        "category": "necklace"
+    },
+    {
+        "name": "Gold Bracelet",
+        "price": 20000,
+        "image": "bracelet.png",
+        "details": "Best bracelet with 1-carat diamond. Comes with a certificate.",
+        "category": "bracelet"
+    }
+]

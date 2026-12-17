@@ -58,37 +58,8 @@
         let currentYear = new Date().getFullYear();
         document.getElementById("year").textContent = currentYear;
 
-        // ===== Product data =====
-        let products = [
-            {
-                name: "Gold Diamond Ring",
-                price: 15000,
-                image: "Ring.png",
-                details: "Best ring with 1-carat diamond. Comes with a certificate.",
-                category: "ring"
-            },
-            {
-                name: "Gold Diamond Earring",
-                price: 16000,
-                image: "earring.jpg",
-                details: "Best earring with 1-carat diamond. Comes with a certificate.",
-                category: "earring"
-            },
-            {
-                name: "Gold Diamond Necklace",
-                price: 17000,
-                image: "necklace.jpg",
-                details: "Best necklace with 1-carat diamond. Comes with a certificate.",
-                category: "necklace"
-            },
-            {
-                name: "Gold Bracelet",
-                price: 20000,
-                image: "bracelet.png",
-                details: "Best bracelet with 1-carat diamond. Comes with a certificate.",
-                category: "bracelet"
-            }
-        ];
+        // ===== Product data (loaded from products.json) =====
+        let products = [];
 
         // ===== Show products (a reusable recipe) =====
         let grid = document.getElementById("product-grid");
@@ -131,9 +102,6 @@
                 });
             });
         }
-
-        // ===== Show ALL products when the page loads =====
-        showProducts(products);
 
         // ===== Search + sort =====
         let searchBox = document.getElementById("search");
@@ -188,6 +156,16 @@
                 updateProducts();
             });
         });
+        
+        // ===== Load products from the JSON file =====
+        fetch("products.json")
+            .then(function (response) {
+                return response.json();
+            })
+            .then(function (data) {
+                products = data;          // save the loaded products in our list
+                showProducts(products);   // show them!
+            });
 
     </script>
 </body>
